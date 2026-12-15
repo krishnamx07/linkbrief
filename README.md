@@ -2,6 +2,8 @@
 
 Linkbrief takes a public webpage URL, extracts readable HTML text, and generates a short AI summary using Groq's free tier. The browser frontend and Express API run on the same origin.
 
+[Open the Vercel deployment](https://linkbrief-mauve.vercel.app/).
+
 ## Run locally
 
 1. Install [Node.js 24](https://nodejs.org/) and open a terminal in the repository root.
