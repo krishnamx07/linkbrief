@@ -4,32 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Turn a public webpage into a short AI summary.">
+  <meta name="theme-color" content="#f4f5ed">
   <title>Linkbrief — Webpage Summarizer</title>
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <header class="top">
-    <a href="/" class="brand"><span aria-hidden="true" class="mark">≋</span> Linkbrief</a>
+  <header class="site-header">
+    <div class="shell header-content">
+      <a href="/" class="brand"><span class="brand-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4 4 0 0 0 6 .5l3.5-3.5a4 4 0 0 0-5.7-5.7l-2 2M14 11a4 4 0 0 0-6-.5L4.5 14a4 4 0 0 0 5.7 5.7l2-2"/></svg></span>Linkbrief</a>
+      <a class="utility-link" href="https://github.com/krishnamx07/linkbrief" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </div>
   </header>
-  <main>
-    <h1>Get the gist.</h1>
-    <p class="intro">Turn a public webpage into a short AI summary.</p>
-    <form id="summarize">
-      <label for="url">Webpage URL</label>
-      <div class="entry">
-        <input id="url" name="url" type="url" required maxlength="2048" placeholder="https://example.com/article">
-        <button id="submit" type="submit">Summarize <span aria-hidden="true">↗</span></button>
+  <main class="shell">
+    <div class="hero">
+      <div class="workspace">
+        <h1>Get to the <em>point.</em></h1>
+        <p class="intro">Paste a public webpage link for a short AI summary of the main points.</p>
+        <form id="summarize">
+          <label for="url">Webpage URL</label>
+          <div class="field">
+            <span class="field-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4 4 0 0 0 6 .5l3.5-3.5a4 4 0 0 0-5.7-5.7l-2 2M14 11a4 4 0 0 0-6-.5L4.5 14a4 4 0 0 0 5.7 5.7l2-2"/></svg></span>
+            <input id="url" name="url" type="url" required maxlength="2048" autocomplete="url" spellcheck="false" placeholder="https://example.com/article">
+          </div>
+          <div class="form-actions">
+            <button class="primary" id="submit" type="submit"><span id="submit-label">Summarize</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><span class="spinner" aria-hidden="true"></span></button>
+            <button class="quiet" id="sample" type="button">Use an example URL</button>
+          </div>
+          <p id="error" class="error" role="alert" hidden></p>
+          <p id="status" class="status" role="status"></p>
+        </form>
       </div>
-      <button class="sample" id="sample" type="button">Use an example URL</button>
-    </form>
-    <p id="status" class="status" role="status"></p>
-    <p id="error" class="error" role="alert" hidden></p>
+      <div class="art" aria-hidden="true"></div>
+    </div>
     <section id="result" class="result" aria-labelledby="result-heading" hidden>
-      <p class="kicker">AI summary</p>
+      <div class="result-bar">
+        <p class="result-label">AI summary</p>
+        <button class="quiet" id="copy" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span id="copy-label">Copy summary</span></button>
+      </div>
       <h2 id="result-heading"></h2>
       <p id="summary"></p>
-      <a id="source" target="_blank" rel="noopener noreferrer">Open source ↗</a>
+      <a class="utility-link" id="source" target="_blank" rel="noopener noreferrer">Open source page <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      <p id="copy-status" class="sr-only" role="status"></p>
     </section>
   </main>
 </body>
