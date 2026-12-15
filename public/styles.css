@@ -1,0 +1,38 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #24352d;
+  background: #f4f4e9;
+  line-height: 1.55;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.top { border-bottom: 1px solid #dce0d3; padding: 17px max(24px, calc((100vw - 1040px) / 2)); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; text-decoration: none; color: inherit; }
+.mark { display: grid; place-items: center; width: 32px; height: 32px; color: #f1f6e8; background: #234638; border-radius: 9px; font-size: 25px; line-height: 1; }
+main { width: min(680px, calc(100% - 40px)); margin: clamp(48px, 11vh, 115px) auto 72px; }
+h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.08; overflow-wrap: anywhere; }
+h1 { font-size: clamp(54px, 10vw, 96px); letter-spacing: -.072em; margin: 0; }
+.intro { color: #536359; margin: 14px 0 30px; font-size: clamp(16px, 3vw, 20px); }
+form, .result { background: #fffef8; border: 1px solid #d6dbce; border-radius: 16px; padding: clamp(18px, 4vw, 26px); box-shadow: 0 14px 35px #364c3510; }
+label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 15px; }
+.entry { display: flex; gap: 10px; }
+input, button { min-height: 46px; font: inherit; }
+input { flex: 1; min-width: 0; padding: 10px 13px; border: 1px solid #aeb9ae; border-radius: 8px; background: #fcfdf8; color: inherit; }
+button { cursor: pointer; }
+#submit { border: 0; border-radius: 8px; padding: 10px 18px; background: #234638; color: #fff; font-weight: 700; }
+#submit span { margin-left: 5px; }
+#submit:hover { background: #325d49; }
+#submit:disabled { opacity: .68; cursor: wait; }
+.sample { border: 0; padding: 0; min-height: 30px; margin-top: 9px; background: none; color: #3d624f; text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid #2c7151; outline-offset: 3px; }
+.status { color: #405b4b; }
+.status:empty { margin: 0; }
+.error { background: #fff4ed; color: #812f24; border: 1px solid #ebc7b9; border-radius: 8px; padding: 12px 16px; }
+.result { margin-top: 20px; }
+.kicker { margin: 0 0 10px; color: #3d624f; font-size: .82rem; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+h2 { margin: 0; font-size: clamp(26px, 5vw, 38px); }
+#summary { white-space: pre-wrap; overflow-wrap: anywhere; }
+#source { color: #315a47; text-underline-offset: 3px; }
+@media (max-width: 500px) { .entry { flex-direction: column; } }

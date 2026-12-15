@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn a public webpage into a short AI summary.">
+  <title>Linkbrief — Webpage Summarizer</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a href="/" class="brand"><span aria-hidden="true" class="mark">≋</span> Linkbrief</a>
+  </header>
+  <main>
+    <h1>Get the gist.</h1>
+    <p class="intro">Turn a public webpage into a short AI summary.</p>
+    <form id="summarize">
+      <label for="url">Webpage URL</label>
+      <div class="entry">
+        <input id="url" name="url" type="url" required maxlength="2048" placeholder="https://example.com/article">
+        <button id="submit" type="submit">Summarize <span aria-hidden="true">↗</span></button>
+      </div>
+      <button class="sample" id="sample" type="button">Use an example URL</button>
+    </form>
+    <p id="status" class="status" role="status"></p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <section id="result" class="result" aria-labelledby="result-heading" hidden>
+      <p class="kicker">AI summary</p>
+      <h2 id="result-heading"></h2>
+      <p id="summary"></p>
+      <a id="source" target="_blank" rel="noopener noreferrer">Open source ↗</a>
+    </section>
+  </main>
+</body>
+</html>

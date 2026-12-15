@@ -1,0 +1,9 @@
+{
+  "name": "linkbrief",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": { "start": "node --env-file-if-exists=.env local.js" },
+  "dependencies": { "cheerio": "^1.1.2", "express": "^5.1.0", "ipaddr.js": "^2.2.0" }
+}
